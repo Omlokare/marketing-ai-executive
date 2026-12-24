@@ -1,24 +1,32 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marketing AI Executive</title><link rel="stylesheet" href="/style.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing AI Executive</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
 <body>
-<header><span class="eyebrow">MARKETING WORKSPACE</span><h1>AI Executive</h1><p>Plan campaigns and manage opt-in leads.</p><span id="mode" class="badge">Loading</span></header>
-<main>
-<section><h2>01 · Campaign studio</h2>
-<form id="campaign">
-<label>Brand<input name="brand" required maxlength="500" value="Pune Brew Co."></label>
-<label>Offer<input name="offer" required maxlength="500" value="Freshly roasted coffee"></label>
-<label>Audience<input name="audience" required maxlength="500" value="Pune office workers"></label>
-<label>Goal<input name="goal" required maxlength="500" value="Increase cafe visits"></label>
-<button>Generate campaign</button></form>
-<div id="result"></div></section>
-<section><h2>02 · Lead workflow</h2><p>Capture a consenting inquiry, draft a follow-up and approve it for manual sending.</p>
-<form id="lead"><label>Name<input name="name" required maxlength="200"></label>
-<label>Email<input name="email" type="email" required maxlength="200"></label>
-<label>Interest<input name="interest" required maxlength="200"></label>
-<label class="check"><input type="checkbox" name="consent" required> Contact consent obtained</label>
-<button>Capture lead</button></form><div id="leads"></div></section>
-<section><h2>03 · Campaign history</h2><div id="history"></div></section>
-<p role="status" id="notice"></p>
-</main><script type="module" src="/app.js"></script>
-</body></html>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark">M</span><div><strong>Marketing AI</strong><small>Executive workspace</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="nav" aria-label="Workspace navigation">
+        <button data-view="overview" class="active">Overview</button>
+        <button data-view="campaigns">Campaigns</button>
+        <button data-view="calendar">Content calendar</button>
+        <button data-view="leads">Lead manager</button>
+        <button data-view="reports">Performance</button>
+      </nav>
+      <div class="sidebar-foot"><span class="dot"></span> Local workspace<small>Data saved on this computer</small></div>
+    </aside>
+    <main>
+      <header class="topbar"><div><span class="eyebrow">MARKETING WORKSPACE</span><h1 id="pageTitle">Overview</h1></div><button id="newCampaign" class="primary">+ New campaign</button></header>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+      <div id="view"></div>
+    </main>
+  </div>
+  <dialog id="editor"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

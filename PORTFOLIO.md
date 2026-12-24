@@ -2,20 +2,22 @@
 
 ## Project summary
 
-Marketing AI Executive is a local Node.js application that helps a small business plan social content and organize consent-based lead follow-ups. It combines a campaign generator, persistent history and a human approval step.
+Marketing AI Executive is a local Node.js workspace for campaign planning, content calendars, lead management and performance reporting. It supports local templates and optional OpenAI generation.
 
 ## Three-minute demo
 
-1. Start the app with `npm start` and open the local address. Explain whether it is in template demo mode or connected to your model account.
-2. Use the prefilled Pune Brew Co. brief. Generate a campaign and point out the audience, goal, suggested keywords and three channel drafts.
-3. Capture a fictional inquiry, then select **Draft follow-up** and **Approve draft**. Show the copy action. Explain that sending remains manual.
-4. Open a saved campaign from history. Explain how the server validates inputs and stores records locally.
-5. Close with the next improvement you would prioritize, such as integrating a consent-aware CRM with authentication and audit logs.
+1. Start the app with `npm start` and open the local address. Select local templates for a demo without an API key.
+2. Create a campaign for a fictional business. Review the suggested keywords and channel drafts, then edit captions and add dates.
+3. Open the content calendar to show saved dates. Campaign and post statuses track the review process.
+4. Add a consenting fictional lead, update its pipeline stage, then draft and approve a follow-up. Show the copy action.
+5. Enter sample performance results and explain CTR and ROAS. Export a CSV from the performance view.
+6. Close with the next improvement you would prioritize, such as integrating a consent-aware CRM with authentication and audit logs.
 
 ## Explain the design
 
 - The browser calls a local API. The API keeps credentials on the server.
-- The engine has a deterministic demo mode so the project can be demonstrated without a paid API.
+- Local templates support campaign creation without an API key.
+- Calendar dates and publishing statuses are tracking fields. Social publishing and email sending remain manual.
 - Model output is parsed and checked before saving. A failed request displays an error.
 - Lead status transitions from new to drafted to approved. Duplicate email and missing consent are rejected.
 - The local JSON store is suitable for a single-user demo. A multi-user deployment would need a database, authentication and concurrency controls across processes.
